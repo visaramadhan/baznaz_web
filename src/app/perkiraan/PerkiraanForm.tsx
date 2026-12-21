@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { createEstimation, updateEstimation } from './actions';
 import { X } from 'lucide-react';
+import { toast } from '@/components/ui/UIProvider';
 
 interface PerkiraanFormProps {
   isOpen: boolean;
@@ -104,10 +105,10 @@ export default function PerkiraanForm({ isOpen, onClose, estimations, initialDat
       setSelectedL2('');
       setSelectedL3('');
       
-      alert(initialData ? 'Perkiraan berhasil diperbarui' : 'Perkiraan berhasil ditambahkan');
+      toast(initialData ? 'Perkiraan berhasil diperbarui' : 'Perkiraan berhasil ditambahkan', 'success');
       onClose();
     } else {
-      alert('Gagal menyimpan perkiraan: ' + result.error);
+      toast('Gagal menyimpan perkiraan: ' + result.error, 'error');
     }
   }
 

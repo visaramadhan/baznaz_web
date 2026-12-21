@@ -2,6 +2,7 @@
 
 import { Edit, Trash2 } from 'lucide-react';
 import { deleteEstimation } from './actions';
+import { toast, confirmDialog } from '@/components/ui/UIProvider';
 
 interface LevelTableProps {
   estimations: any[];
@@ -16,10 +17,10 @@ export default function LevelTable({ estimations, onEdit }: LevelTableProps) {
   });
 
   async function handleDelete(id: string) {
-    if (confirm('Apakah Anda yakin ingin menghapus level ini?')) {
+    if (await confirmDialog('Apakah Anda yakin ingin menghapus level ini?', { danger: true })) {
         const result = await deleteEstimation(id);
         if (!result.success) {
-            alert(result.error);
+            toast(result.error);
         }
     }
   }

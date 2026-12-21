@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { deleteMember, updateMember } from './actions';
+import { toast, confirmDialog } from '@/components/ui/UIProvider';
 
 interface Member {
   _id: string;
@@ -19,10 +20,10 @@ export default function MemberList({ members, groupId }: { members: Member[], gr
   const [editingId, setEditingId] = useState<string | null>(null);
 
   async function handleDelete(id: string) {
-    if (confirm('Apakah Anda yakin ingin menghapus anggota ini?')) {
+    if (await confirmDialog('Apakah Anda yakin ingin menghapus anggota ini?', { danger: true })) {
       const result = await deleteMember(id, groupId);
       if (!result.success) {
-        alert('Gagal menghapus: ' + result.error);
+        toast('Gagal menghapus: ' + result.error, 'error');
       }
     }
   }
@@ -34,7 +35,7 @@ export default function MemberList({ members, groupId }: { members: Member[], gr
     if (result.success) {
       setEditingId(null);
     } else {
-      alert('Gagal mengupdate: ' + result.error);
+      toast('Gagal mengupdate: ' + result.error, 'error');
     }
   }
 

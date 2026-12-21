@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { updateInitialBalance } from './actions';
+import { toast } from '@/components/ui/UIProvider';
 
 export default function BalanceForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -18,9 +19,9 @@ export default function BalanceForm() {
     const result = await updateInitialBalance(formData);
     if (result.success) {
       formRef.current?.reset();
-      alert('Saldo Awal berhasil diupdate');
+      toast('Saldo Awal berhasil diupdate', 'success');
     } else {
-      alert('Gagal update saldo: ' + result.error);
+      toast('Gagal update saldo: ' + result.error, 'error');
     }
   }
 

@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { createInstallment, getLoanDetails } from './actions';
 import FormHeader from '@/components/FormHeader';
+import { toast } from '@/components/ui/UIProvider';
 
 interface Props {
   activeLoans: any[];
@@ -53,7 +54,7 @@ export default function InstallmentForm({ activeLoans, profile }: Props) {
 
   async function clientAction(formData: FormData) {
     if (!transactionNo.trim()) {
-      alert('Nomor transaksi wajib diisi');
+      toast('Nomor transaksi wajib diisi', 'warning');
       return;
     }
     formData.set('nomor_transaksi', transactionNo.trim());
@@ -69,9 +70,9 @@ export default function InstallmentForm({ activeLoans, profile }: Props) {
       setAmountDisplay('');
       setTransactionNo('');
       setReferenceNo('');
-      alert('Angsuran berhasil dicatat');
+      toast('Angsuran berhasil dicatat', 'success');
     } else {
-      alert('Gagal mencatat angsuran: ' + result.error);
+      toast('Gagal mencatat angsuran: ' + result.error, 'error');
     }
   }
 

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { createInitialJournal } from './actions';
+import { toast } from '@/components/ui/UIProvider';
 
 export default function TransactionForm({ accounts }: { accounts: any[] }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -18,9 +19,9 @@ export default function TransactionForm({ accounts }: { accounts: any[] }) {
     const result = await createInitialJournal(formData);
     if (result.success) {
       formRef.current?.reset();
-      alert('Transaksi berhasil disimpan');
+      toast('Transaksi berhasil disimpan', 'success');
     } else {
-      alert('Gagal menyimpan transaksi: ' + result.error);
+      toast('Gagal menyimpan transaksi: ' + result.error, 'error');
     }
   }
 

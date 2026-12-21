@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { deleteEmployee, updateEmployee } from './actions';
+import { toast, confirmDialog } from '@/components/ui/UIProvider';
 
 interface Employee {
   _id: string;
@@ -16,10 +17,10 @@ export default function EmployeeList({ employees }: { employees: Employee[] }) {
   const [editingId, setEditingId] = useState<string | null>(null);
 
   async function handleDelete(id: string) {
-    if (confirm('Apakah Anda yakin ingin menghapus data ini?')) {
+    if (await confirmDialog('Apakah Anda yakin ingin menghapus data ini?', { danger: true })) {
       const result = await deleteEmployee(id);
       if (!result.success) {
-        alert('Gagal menghapus: ' + result.error);
+        toast('Gagal menghapus: ' + result.error, 'error');
       }
     }
   }
@@ -29,7 +30,7 @@ export default function EmployeeList({ employees }: { employees: Employee[] }) {
     if (result.success) {
       setEditingId(null);
     } else {
-      alert('Gagal mengupdate: ' + result.error);
+      toast('Gagal mengupdate: ' + result.error, 'error');
     }
   }
 

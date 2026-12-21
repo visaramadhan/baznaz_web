@@ -39,6 +39,11 @@ export async function createMember(groupId: string, formData: FormData) {
   }
 
   try {
+    const existing = await GroupMember.findOne({ group_id: groupId, no_anggota });
+    if (existing) {
+      return { success: false, error: 'No. Anggota sudah terdaftar dalam kelompok ini' };
+    }
+
     await GroupMember.create({
       group_id: groupId,
       no_anggota,
@@ -80,6 +85,15 @@ export async function updateMember(id: string, groupId: string, formData: FormDa
   }
 
   try {
+    const duplicate = await GroupMember.findOne({
+      group_id: groupId,
+      no_anggota,
+      _id: { $ne: id },
+    });
+    if (duplicate) {
+      return { success: false, error: 'No. Anggota sudah terdaftar dalam kelompok ini' };
+    }
+
     await GroupMember.findByIdAndUpdate(id, {
       no_anggota,
       nama,

@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { createGroup } from './actions';
 import FormHeader from '@/components/FormHeader';
+import { toast } from '@/components/ui/UIProvider';
 
 export default function GroupForm({ profile }: { profile: any }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -11,9 +12,9 @@ export default function GroupForm({ profile }: { profile: any }) {
     const result = await createGroup(formData);
     if (result.success) {
       formRef.current?.reset();
-      alert('Kelompok berhasil ditambahkan');
+      toast('Kelompok berhasil ditambahkan', 'success');
     } else {
-      alert('Gagal menambahkan kelompok: ' + result.error);
+      toast('Gagal menambahkan kelompok: ' + result.error, 'error');
     }
   }
 

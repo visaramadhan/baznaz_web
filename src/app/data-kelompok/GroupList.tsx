@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { deleteGroup, updateGroup } from './actions';
+import { toast, confirmDialog } from '@/components/ui/UIProvider';
 
 interface Group {
   _id: string;
@@ -24,10 +25,10 @@ export default function GroupList({ groups }: { groups: Group[] }) {
     }).format(value || 0);
 
   async function handleDelete(id: string) {
-    if (confirm('Apakah Anda yakin ingin menghapus kelompok ini?')) {
+    if (await confirmDialog('Apakah Anda yakin ingin menghapus kelompok ini?', { danger: true })) {
       const result = await deleteGroup(id);
       if (!result.success) {
-        alert('Gagal menghapus: ' + result.error);
+        toast('Gagal menghapus: ' + result.error, 'error');
       }
     }
   }
@@ -37,7 +38,7 @@ export default function GroupList({ groups }: { groups: Group[] }) {
     if (result.success) {
       setEditingId(null);
     } else {
-      alert('Gagal mengupdate: ' + result.error);
+      toast('Gagal mengupdate: ' + result.error, 'error');
     }
   }
 

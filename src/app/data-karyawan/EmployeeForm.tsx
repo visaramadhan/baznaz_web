@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { createEmployee } from './actions';
 import FormHeader from '@/components/FormHeader';
+import { toast } from '@/components/ui/UIProvider';
 
 export default function EmployeeForm({ profile }: { profile: any }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -11,9 +12,9 @@ export default function EmployeeForm({ profile }: { profile: any }) {
     const result = await createEmployee(formData);
     if (result.success) {
       formRef.current?.reset();
-      alert('Karyawan berhasil ditambahkan');
+      toast('Karyawan berhasil ditambahkan', 'success');
     } else {
-      alert('Gagal menambahkan karyawan: ' + result.error);
+      toast('Gagal menambahkan karyawan: ' + result.error, 'error');
     }
   }
 

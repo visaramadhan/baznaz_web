@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { deleteUser, updateUser } from './actions';
 import { Edit, Trash2, X, Check } from 'lucide-react';
+import { toast, confirmDialog } from '@/components/ui/UIProvider';
 
 interface User {
   _id: string;
@@ -40,10 +41,10 @@ export default function UserList({ users, roles }: { users: User[], roles: any[]
   };
 
   async function handleDelete(id: string) {
-    if (confirm('Apakah Anda yakin ingin menghapus user ini?')) {
+    if (await confirmDialog('Apakah Anda yakin ingin menghapus user ini?', { danger: true })) {
       const result = await deleteUser(id);
       if (!result.success) {
-        alert('Gagal menghapus: ' + result.error);
+        toast('Gagal menghapus: ' + result.error, 'error');
       }
     }
   }
@@ -63,9 +64,9 @@ export default function UserList({ users, roles }: { users: User[], roles: any[]
     const result = await updateUser(editingId, formData);
     if (result.success) {
       setEditingId(null);
-      alert('User berhasil diperbarui');
+      toast('User berhasil diperbarui', 'success');
     } else {
-      alert('Gagal mengupdate: ' + result.error);
+      toast('Gagal mengupdate: ' + result.error, 'error');
     }
   }
 

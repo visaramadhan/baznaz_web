@@ -4,6 +4,7 @@ import { useRef, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { createEstimation, updateEstimation } from './actions';
 import { X } from 'lucide-react';
+import { toast } from '@/components/ui/UIProvider';
 
 interface LevelFormProps {
   isOpen: boolean;
@@ -48,10 +49,10 @@ export default function LevelForm({ isOpen, onClose, estimations, initialData }:
     if (result.success) {
       formRef.current?.reset();
       router.refresh();
-      alert(initialData ? 'Level berhasil diperbarui' : 'Level berhasil ditambahkan');
+      toast(initialData ? 'Level berhasil diperbarui' : 'Level berhasil ditambahkan', 'success');
       onClose();
     } else {
-      alert(`Gagal ${initialData ? 'memperbarui' : 'menambahkan'} level: ` + result.error);
+      toast(`Gagal ${initialData ? 'memperbarui' : 'menambahkan'} level: ` + result.error, 'error');
     }
   }
 

@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { createUser } from './actions';
+import { toast } from '@/components/ui/UIProvider';
 
 export default function UserForm({ roles }: { roles: any[] }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -10,9 +11,9 @@ export default function UserForm({ roles }: { roles: any[] }) {
     const result = await createUser(formData);
     if (result.success) {
       formRef.current?.reset();
-      alert('User berhasil ditambahkan');
+      toast('User berhasil ditambahkan', 'success');
     } else {
-      alert('Gagal menambahkan user: ' + result.error);
+      toast('Gagal menambahkan user: ' + result.error, 'error');
     }
   }
 

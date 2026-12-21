@@ -75,6 +75,10 @@ export async function GET() {
       { nomor_akun: '531', nama: 'Gaji & Tunjangan Karyawan', level: 3, saldo_normal: 'debet', induk_akun_nomor: '530' },
       { nomor_akun: '532', nama: 'Biaya Operasional Kantor', level: 3, saldo_normal: 'debet', induk_akun_nomor: '530' },
       { nomor_akun: '541', nama: 'Penyaluran Dana Non-Halal', level: 3, saldo_normal: 'debet', induk_akun_nomor: '540' },
+
+      // Level 4 (Akun transaksi kas & bank)
+      { nomor_akun: '111.01', nama: 'Kas di Tangan', level: 4, saldo_normal: 'debet', induk_akun_nomor: '111' },
+      { nomor_akun: '112.01', nama: 'Kas di Bank Nagari Syariah', level: 4, saldo_normal: 'debet', induk_akun_nomor: '112' },
     ];
 
     // Sort by level to ensure parents exist before children
@@ -84,6 +88,7 @@ export async function GET() {
       let parentId = undefined;
       let refLevel1 = undefined;
       let refLevel2 = undefined;
+      let refLevel3 = undefined;
 
       // Find Parent ID if induk_akun_nomor is present
       if (coa.induk_akun_nomor) {
@@ -97,6 +102,10 @@ export async function GET() {
           } else if (parent.level === 2) {
             refLevel1 = parent.ref_level_1 || parent.induk_akun; // parent's parent
             refLevel2 = parent._id;
+          } else if (parent.level === 3) {
+            refLevel1 = parent.ref_level_1;
+            refLevel2 = parent.ref_level_2;
+            refLevel3 = parent._id;
           }
         }
       }
@@ -110,6 +119,7 @@ export async function GET() {
         induk_akun: parentId,
         ref_level_1: refLevel1,
         ref_level_2: refLevel2,
+        ref_level_3: refLevel3,
       };
 
       await Estimation.findOneAndUpdate(

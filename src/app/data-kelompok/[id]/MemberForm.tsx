@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { createMember } from './actions';
+import { toast } from '@/components/ui/UIProvider';
 
 export default function MemberForm({ groupId }: { groupId: string }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -10,9 +11,9 @@ export default function MemberForm({ groupId }: { groupId: string }) {
     const result = await createMember(groupId, formData);
     if (result.success) {
       formRef.current?.reset();
-      alert('Anggota berhasil ditambahkan');
+      toast('Anggota berhasil ditambahkan', 'success');
     } else {
-      alert('Gagal menambahkan anggota: ' + result.error);
+      toast('Gagal menambahkan anggota: ' + result.error, 'error');
     }
   }
 

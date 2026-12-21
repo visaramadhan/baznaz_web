@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { saveTransactionSetting } from './actions';
+import { toast } from '@/components/ui/UIProvider';
 
 interface Account {
   _id: string;
@@ -27,9 +28,9 @@ export default function SettingItem({ title, type, accounts, currentSetting }: S
     const result = await saveTransactionSetting(formData);
     if (result.success) {
       formRef.current?.reset();
-      alert('Setting berhasil disimpan');
+      toast('Setting berhasil disimpan', 'success');
     } else {
-      alert('Gagal menyimpan setting: ' + result.error);
+      toast('Gagal menyimpan setting: ' + result.error, 'error');
     }
   }
 

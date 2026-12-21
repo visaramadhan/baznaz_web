@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { createRole, updateRole, deleteRole } from './actions';
 import { Edit, Trash2, Shield, ShieldCheck } from 'lucide-react';
+import { toast, confirmDialog } from '@/components/ui/UIProvider';
 
 const AVAILABLE_PERMISSIONS = [
   { id: 'dashboard', label: 'Dashboard' },
@@ -29,10 +30,10 @@ export default function RoleManager({ roles }: { roles: any[] }) {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm('Apakah Anda yakin ingin menghapus role ini?')) {
+    if (await confirmDialog('Apakah Anda yakin ingin menghapus role ini?', { danger: true })) {
       const result = await deleteRole(id);
       if (!result.success) {
-        alert('Gagal menghapus role: ' + result.error);
+        toast('Gagal menghapus role: ' + result.error, 'error');
       }
     }
   };
@@ -163,10 +164,10 @@ function RoleForm({ initialData, onClose }: { initialData?: any, onClose: () => 
     }
 
     if (result.success) {
-      alert(initialData ? 'Role berhasil diperbarui' : 'Role berhasil dibuat');
+      toast(initialData ? 'Role berhasil diperbarui' : 'Role berhasil dibuat', 'success');
       onClose();
     } else {
-      alert('Gagal menyimpan role: ' + result.error);
+      toast('Gagal menyimpan role: ' + result.error, 'error');
     }
   }
 

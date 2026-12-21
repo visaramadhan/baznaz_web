@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Edit, Trash2 } from 'lucide-react';
 import { deleteEstimation } from './actions';
+import { toast, confirmDialog } from '@/components/ui/UIProvider';
 
 interface PerkiraanTableProps {
   estimations: any[];
@@ -39,10 +40,10 @@ export default function PerkiraanTable({ estimations, onEdit }: PerkiraanTablePr
   };
 
   async function handleDelete(id: string) {
-    if (confirm('Apakah Anda yakin ingin menghapus akun ini?')) {
+    if (await confirmDialog('Apakah Anda yakin ingin menghapus akun ini?', { danger: true })) {
         const result = await deleteEstimation(id);
         if (!result.success) {
-            alert(result.error);
+            toast(result.error);
         }
     }
   }

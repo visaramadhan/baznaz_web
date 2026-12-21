@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { createLoan, getGroupMembers } from './actions';
 import FormHeader from '@/components/FormHeader';
+import { toast } from '@/components/ui/UIProvider';
 
 interface Props {
   groups: any[];
@@ -30,7 +31,7 @@ export default function LoanForm({ groups, profile }: Props) {
 
   async function clientAction(formData: FormData) {
     if (!transactionNo.trim()) {
-      alert('Nomor transaksi wajib diisi');
+      toast('Nomor transaksi wajib diisi', 'warning');
       return;
     }
     formData.set('nomor_transaksi', transactionNo.trim());
@@ -42,9 +43,9 @@ export default function LoanForm({ groups, profile }: Props) {
       setSelectedGroupId('');
       setTransactionNo('');
       
-      alert('Penyaluran pinjaman berhasil dicatat');
+      toast('Penyaluran pinjaman berhasil dicatat', 'success');
     } else {
-      alert('Gagal mencatat pinjaman: ' + result.error);
+      toast('Gagal mencatat pinjaman: ' + result.error, 'error');
     }
   }
 
